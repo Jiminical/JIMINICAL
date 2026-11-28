@@ -93,7 +93,7 @@ test('relationship copy and reactions preserve the requested directional descrip
       ['lucy','정말 아름다운 비극이군요. 인기가 높아질 수록 과로에 시달리는 신세라니! 본래 꽃은 예쁠 수록 쉽게 꺾이는 법이죠.','neutral'],
       ['bran','이런... 달갑지만은 않은 분이십니다. 마족의 피가 섞인 데다 무기조차 주먹 뿐이라니. 뭐어, 취하지 않았을 때의 모습이 궁금하긴 하지만요?','neutral'],
     ],
-    bord:[['scout','가끔씩 순찰을 도는 동료. 이봐, 카니아. 왜 자꾸 그렇게 귀찮다는 듯한 눈빛으로 보는 건데?','neutral'],[['helen','aran'],'지도자들. ...대단한 분들이시지. 뭐? 맘에 안 드는 점이라도 말할까 봐? 있지도 않거든.','neutral']],
+    bord:[['scout','가끔씩 순찰을 도는 동료. 왜 자꾸 그렇게 귀찮다는 듯한 눈빛으로 보는 건데?','neutral'],[['helen','aran'],'지도자들. ...대단한 분들이시지. 뭐? 맘에 안 드는 점이라도 말할까 봐? 있지도 않거든.','neutral']],
     edan:[['lucy','길드의 접수원입니다. 능률이 좋은 것 같습니다.','neutral'],['bran','...함구하겠습니다.','neutral'],['mia','월화국 출신의 모험가라는군요. 이질적인 기운이 느껴집니다.','neutral']],
     aiherde:[['godric','...간신배','neutral'],['lucy','접수원.','neutral'],['edan','충신이다.','neutral']],
     bran:[

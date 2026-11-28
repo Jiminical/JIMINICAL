@@ -716,7 +716,7 @@ const greenstoaLore = (() => {
       { targetId: "bran", relation: "이런... 달갑지만은 않은 분이십니다. 마족의 피가 섞인 데다 무기조차 주먹 뿐이라니. 뭐어, 취하지 않았을 때의 모습이 궁금하긴 하지만요?", emotion: "neutral" },
     ],
     bord: [
-      { targetId: "scout", relation: "가끔씩 순찰을 도는 동료. 이봐, 카니아. 왜 자꾸 그렇게 귀찮다는 듯한 눈빛으로 보는 건데?", emotion: "neutral" },
+      { targetId: "scout", relation: "가끔씩 순찰을 도는 동료. 왜 자꾸 그렇게 귀찮다는 듯한 눈빛으로 보는 건데?", emotion: "neutral" },
       { targetIds: ["helen", "aran"], relation: "지도자들. ...대단한 분들이시지. 뭐? 맘에 안 드는 점이라도 말할까 봐? 있지도 않거든.", emotion: "neutral" },
     ],
     edan: [
