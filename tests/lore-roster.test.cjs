@@ -27,30 +27,30 @@ test('archive lists the requested 16 leads and 8 supporting characters in order'
 });
 test('existing portraits and biographies stay attached to their original actors',()=>{
   for(const [name,id]of Object.entries({'카니아':'scout','뮈르슈':'rael','장위':'sena','루시':'lucy','아르다':'rose','하나리':'mia','이보리아':'bran','기루스':'edan'})){
-    const person=people.find(p=>p.name===name);assert.equal(person.id,id);assert.equal(person.portraitKind,'actor');assert.ok(person.tags.length>=3);assert.ok([person.body].flat().join('\n').length>50);
+    const person=people.find(p=>p.name===name);assert.equal(person.id,id);assert.equal(person.portraitKind,id==='edan'?'photo':'actor');assert.ok(person.tags.length>=3);assert.ok([person.body].flat().join('\n').length>50);
   }
   assert.equal(people[0].portraitKind,'title');assert.equal(people[0].name,'마르에리');
 });
 test('new supporting characters are separate people, without borrowed artwork or biographies',()=>{
   const godric=people.find(p=>p.id==='godric');
-  assert.equal(godric.portraitKind,'unrevealed');assert.equal(godric.portraitSrc,'');
+  assert.equal(godric.portraitKind,'photo');assert.equal(godric.portraitSrc,'assets/person-godric.webp');
   assert.equal(godric.role,'빛난다면 탐하리라');
   assert.deepEqual(godric.tags,['제르디아','길드 소속','모험가','도적','24세']);
   assert.equal(godric.body.length,2);
   const aiherde=people.find(p=>p.id==='aiherde');
-  assert.equal(aiherde.portraitKind,'unrevealed');assert.equal(aiherde.portraitSrc,'');
+  assert.equal(aiherde.portraitKind,'photo');assert.equal(aiherde.portraitSrc,'assets/person-aiherde.webp');
   assert.equal(aiherde.role,'전신갑주의 지식인');
   assert.deepEqual(aiherde.tags,['마법탐구자','과묵함','제르디아 왕국','피지컬','35세']);
   assert.equal(aiherde.quote,'강인한 육체 또한 학자의 소양이다.');
   assert.equal(aiherde.body.length,2);assert.match(aiherde.body[0],/^라는 말을.*191cm.*전신 금 갑주/);
   assert.equal(aiherde.body[1],'박식하지만 제르디아 외부에서 사용되는 마법에는 별로 흥미가 없습니다.');
   const bord=people.find(p=>p.id==='bord');
-  assert.equal(bord.portraitKind,'unrevealed');assert.equal(bord.portraitSrc,'');
+  assert.equal(bord.portraitKind,'photo');assert.equal(bord.portraitSrc,'assets/person-bord.webp');
   assert.equal(bord.role,'곧은 동시에 삐뚤어진');
   assert.deepEqual(bord.tags,['정찰대원','소년미','희귀 남성','인간','20세']);
   assert.equal(bord.bodyBullets.length,3);assert.equal(bord.body.length,2);
   assert.deepEqual(bord.bodyEmphasis,['희귀함의 집합체']);
-  assert.equal(people.filter(p=>p.portraitKind==='unrevealed').length,4);
+  assert.equal(people.filter(p=>p.portraitKind==='unrevealed').length,1);
   assert.ok(people.every(p=>typeof p.portraitSrc==='string'&&Array.isArray(p.tags)&&p.body&&(p.id==='unrevealed'||p.role&&p.summary)));
   const mystery=people.find(p=>p.id==='unrevealed');
   assert.deepEqual(mystery.tags,[]);assert.equal(mystery.role,'');assert.equal(mystery.summary,'');
@@ -154,11 +154,12 @@ test('relationship copy and reactions preserve the requested directional descrip
   assert.equal(people.filter(p=>p.reactionAsset).length,24);
 });
 
-test('twenty supplied landscape images map to their own people without duplicating Seia',()=>{
+test('all twenty-four supplied landscape images map to their own people without duplicating Seia',()=>{
   const expected={runya:'runya',carola:'carola',seia:'seia',sif:'sif',sena:'jangwi',shunya:'shunya',aran:'aran',remu:'remu',mareri:'mareri',klone:'klone',helen:'helen',rael:'muirshu',ellen:'elena',scout:'kania',lucy:'lucy',bran:'ivoria',rose:'arda',henia:'henia'};
   expected.mia='hanari';
   expected.unrevealed='unknown';
-  assert.equal(people.filter(p=>p.portraitSrc).length,20);
+  Object.assign(expected,{godric:'godric',edan:'girus',bord:'bord',aiherde:'aiherde'});
+  assert.equal(people.filter(p=>p.portraitSrc).length,24);
   assert.equal(people.filter(p=>p.name==='세이아').length,1);
   for(const [id,file]of Object.entries(expected)){
     const person=people.find(p=>p.id===id);

@@ -375,7 +375,8 @@ const greenstoaLore = (() => {
     {
       "id": "edan",
       "name": "기루스",
-      "portraitSrc": "",
+      "portraitSrc": "assets/person-girus.webp",
+      "portraitKind": "photo",
       "tags": ["철두철미", "원칙주의", "제르디아 왕국", "왕실 소속", "24세"],
       "role": "기사단 직속 검사",
       "summary": "기사단 직속 검사",
@@ -384,8 +385,8 @@ const greenstoaLore = (() => {
     {
       id: "bord",
       name: "보르드",
-      portraitSrc: "",
-      portraitKind: "unrevealed",
+      portraitSrc: "assets/person-bord.webp",
+      portraitKind: "photo",
       tags: ["정찰대원", "소년미", "희귀 남성", "인간", "20세"],
       role: "곧은 동시에 삐뚤어진",
       summary: "곧은 동시에 삐뚤어진",
@@ -403,8 +404,8 @@ const greenstoaLore = (() => {
     {
       id: "godric",
       name: "고드릭",
-      portraitSrc: "",
-      portraitKind: "unrevealed",
+      portraitSrc: "assets/person-godric.webp",
+      portraitKind: "photo",
       tags: ["제르디아", "길드 소속", "모험가", "도적", "24세"],
       role: "빛난다면 탐하리라",
       summary: "빛난다면 탐하리라",
@@ -416,8 +417,8 @@ const greenstoaLore = (() => {
     {
       id: "aiherde",
       name: "아이헤르데",
-      portraitSrc: "",
-      portraitKind: "unrevealed",
+      portraitSrc: "assets/person-aiherde.webp",
+      portraitKind: "photo",
       tags: ["마법탐구자", "과묵함", "제르디아 왕국", "피지컬", "35세"],
       role: "전신갑주의 지식인",
       summary: "전신갑주의 지식인",
