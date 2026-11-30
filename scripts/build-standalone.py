@@ -84,7 +84,7 @@ for chapter in range(1, 10):
     assert f'data-chapter{chapter}-src="assets/opening-{chapter:02}.webp"' in page
 for attribute in ('lucy', 'cast', 'rogue', 'guild', 'carriage', 'checkpoint', 'gate', 'sanctuary', 'events', 'event-props', 'sd-hero', 'sd-rogue', 'city', 'grove', 'shop', 'library', 'guide-forest'):
     assert 'data-' + attribute + '-src="data:image/webp;base64,' in page
-for attribute, file in (('kania', 'ld-kania.webp'), ('sd-kania', 'sd-kania.webp'), ('guide-kania', 'guide-kania.webp'), ('kania', 'reaction-kania.webp')):
+for attribute, file in (('kania', 'ld-kania.webp'), ('sd-kania', 'sd-kania.webp'), ('guide-kania', 'guide-kania.webp'), ('kania', 'reaction-kania.webp'), ('girus', 'ld-girus.webp'), ('sd-girus', 'sd-girus.webp')):
     assert f'data-{attribute}-src="assets/{file}"' in page
 for attribute in ('demon-actions', 'item-specimens', 'first-person-arms', 'forest-ambush', 'journey-carriage'):
     assert 'data-' + attribute + '-src="data:image/webp;base64,' in page

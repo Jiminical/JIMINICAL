@@ -146,12 +146,12 @@ test('relationship copy and reactions preserve the requested directional descrip
   };
   for(const [id,links]of Object.entries(expected))assert.deepEqual(people.find(p=>p.id===id).relationships.map(r=>[r.targetIds||r.targetId,r.relation,r.emotion]),links);
   for(const p of people.filter(p=>p.relationships.length)){
-    if(['aiherde','bord','godric'].includes(p.id)){assert.equal(p.portraitKind,'unrevealed');assert.equal(p.reactionAsset,'');}
-    else{assert.ok(p.reactionAsset);assert.ok(fs.existsSync(path.join(__dirname,'../assets/reaction-'+p.reactionAsset+'.webp')));}
+    assert.ok(p.reactionAsset);assert.ok(fs.existsSync(path.join(__dirname,'../assets/reaction-'+p.reactionAsset+'.webp')));
+    if(['aiherde','bord','godric'].includes(p.id))assert.equal(p.reactionAsset,p.id);
     for(const r of p.relationships)assert.ok(['neutral','annoyed','puzzled','flustered'].includes(r.emotion||'neutral'));
     if(!expected[p.id])assert.ok(p.relationships.every(r=>r.relation==='미공개'));
   }
-  assert.equal(people.filter(p=>p.reactionAsset).length,21);
+  assert.equal(people.filter(p=>p.reactionAsset).length,24);
 });
 
 test('twenty supplied landscape images map to their own people without duplicating Seia',()=>{
@@ -169,14 +169,13 @@ test('twenty supplied landscape images map to their own people without duplicati
   assert.equal(people.find(p=>p.id==='sena').portraitKind,'actor');
 });
 
-test('every revealed person owns four dot-face frames and hidden cast stays unknown',()=>{
+test('every person owns four dot-face frames and the mystery keeps its own icon',()=>{
   const owners=new Set();
   for(const person of people){
-    if(person.portraitKind==='unrevealed'&&person.id!=='unrevealed'){assert.equal(person.reactionAsset,'');continue;}
     assert.ok(person.reactionAsset,person.name);
     const grid=person.reactionGrid;assert.ok(grid&&grid.start>=0&&grid.start+3<grid.columns*grid.rows);
     const key=person.reactionAsset+':'+grid.start;assert.ok(!owners.has(key),person.name);owners.add(key);
   }
-  assert.equal(owners.size,21);
+  assert.equal(owners.size,24);
   assert.equal(people.find(p=>p.id==='unrevealed').reactionAsset,'unknown');
 });

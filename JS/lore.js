@@ -846,6 +846,10 @@ const greenstoaLore = (() => {
     reactionAssets[id] = asset;
     reactionGrids[id] = { columns: 4, rows: members.length, start: row * 4 };
   });
+  for (const [id, asset] of Object.entries({ godric: "godric", edan: "girus", bord: "bord", aiherde: "aiherde" })) {
+    reactionAssets[id] = asset;
+    reactionGrids[id] = { columns: 2, rows: 2, start: 0 };
+  }
   const mystery = {
     id: "unrevealed", name: "???", portraitKind: "unrevealed",
     portraitSrc: "assets/person-unknown.webp", portraitAspect: 1216 / 704, portraitEffect: "arcane",

@@ -17,7 +17,7 @@ const {gunzipSync}=require('zlib');
   assert.ok(worldImages.includes('data-'+attribute+'-src="assets/'+file+'.webp"'));
  }
  const companions=JSON.parse(fs.readFileSync(path.join(root,'scripts/offline-assets.json'),'utf8'));
- assert.equal(new Set(companions).size,74);
+ assert.equal(new Set(companions).size,companions.length);
  for(const name of ['leaders','hall','inn','east','west','south','north','market','scout']){
   const file='assets/world-administration-'+name+'.webp';
   assert.ok(companions.includes(file));
@@ -35,17 +35,18 @@ const {gunzipSync}=require('zlib');
   assert.ok(companions.includes(file));
  }
  assert.ok(html.includes('data-iboria-src="assets/ld-iboria.webp"'));
- for(const attr of ['lucy','hanari','aina','munia','girus','tobi','arda','jangwi','muirshu']) {
+ for(const attr of ['lucy','hanari','aina','munia','tobi','arda','jangwi','muirshu']) {
   const encoded=html.match(new RegExp('data-'+attr+'-src="data:image/webp;base64,([^" ]+)"'))[1];
   assert.deepEqual(Buffer.from(encoded,'base64'),fs.readFileSync(path.join(root,'assets/ld-'+attr+'.webp')));
  }
- for(const [attr,file]of [['kania','ld-kania.webp'],['sd-kania','sd-kania.webp'],['guide-kania','guide-kania.webp']]) {
+ for(const [attr,file]of [['kania','ld-kania.webp'],['sd-kania','sd-kania.webp'],['guide-kania','guide-kania.webp'],['girus','ld-girus.webp'],['sd-girus','sd-girus.webp']]) {
   assert.ok(html.includes('data-'+attr+'-src="assets/'+file+'"'));
   assert.ok(companions.includes('assets/'+file));
  }
  const reactions=html.split('id="relationship-reactions"')[1].split('</div>')[0];
  assert.ok(reactions.includes('data-kania-src="assets/reaction-kania.webp"'));
  assert.ok(companions.includes('assets/reaction-kania.webp'));
+ for(const id of ['godric','girus','bord','aiherde']){const file='assets/reaction-'+id+'.webp';assert.ok(reactions.includes('data-'+id+'-src="'+file+'"'));assert.ok(companions.includes(file));}
  for(const id of ['henia','helen','aran','remu','elena']){
   const encoded=reactions.match(new RegExp('data-'+id+'-src="data:image/webp;base64,([^" ]+)"'))[1];
   assert.deepEqual(Buffer.from(encoded,'base64'),fs.readFileSync(path.join(root,'assets/reaction-'+id+'.webp')));
