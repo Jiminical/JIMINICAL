@@ -40,7 +40,19 @@ const actionScenes = (() => {
     root.dataset.interactive = String(!!state.interactive);
     if (state.kind === "guide")
       state.cells = kaniaWalk.prepare(state.pictures.guideKania);
+    fitCanvas();
     draw();
+  }
+  function fitCanvas() {
+    if (!state) return;
+    // Preserve the 720x480 composition while rasterizing portraits at display density.
+    const density = state.kind === "guide"
+      ? Math.max(2, Math.min(3, Math.ceil(canvas.getBoundingClientRect().width / 720 * Math.min(devicePixelRatio || 1, 2))))
+      : 1;
+    if (canvas.width !== 720 * density || canvas.height !== 480 * density) {
+      canvas.width = 720 * density;
+      canvas.height = 480 * density;
+    }
   }
   function cue(name, at, sound, variant = "") {
     if (seconds < at || state.cues.has(name)) return;
@@ -123,6 +135,7 @@ const actionScenes = (() => {
   }
   function draw() {
     if (!state) return;
+    c.setTransform(canvas.width / 720, 0, 0, canvas.height / 480, 0, 0);
     c.imageSmoothingEnabled = false;
     c.fillStyle = "#122721";
     c.fillRect(0, 0, 720, 480);
@@ -167,6 +180,7 @@ const actionScenes = (() => {
     delete root.dataset.interactive;
     label.textContent = "";
   }
+  new ResizeObserver(() => { if (state) { fitCanvas(); draw(); } }).observe(canvas);
   next.addEventListener("click", () => finish());
   return {
     prepare,

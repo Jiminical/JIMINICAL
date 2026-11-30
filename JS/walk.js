@@ -11,13 +11,16 @@ const kaniaWalk = (() => {
   }
   function pose(seconds,moving=true){
     const angle=moving?seconds/PERIOD*Math.PI*2:0;
-    return {x:moving?Math.sin(angle)*.45:0,y:moving?Math.cos(angle*2)*1.15:0,roll:moving?Math.sin(angle)*.0018:0};
+    return {x:moving?Math.sin(angle)*.45:0,y:moving?Math.cos(angle*2)*1.15:0,roll:0};
   }
   function draw(ctx,portrait,seconds,x=0,y=58,moving=true){
     const p=pose(seconds,moving);
     ctx.save();ctx.imageSmoothingEnabled=false;
-    ctx.translate(x+230+p.x,y+300+p.y);ctx.rotate(p.roll);
-    ctx.drawImage(portrait.body,portrait.x-230,portrait.y-300,portrait.body.width*portrait.scale,portrait.body.height*portrait.scale);
+    // Align the final image to backing pixels; tiny rotations make pixel faces shimmer.
+    const m=ctx.getTransform(),
+      left=(Math.round((x+portrait.x+p.x)*m.a+m.e)-m.e)/m.a,
+      top=(Math.round((y+portrait.y+p.y)*m.d+m.f)-m.f)/m.d;
+    ctx.drawImage(portrait.body,left,top,portrait.body.width*portrait.scale,portrait.body.height*portrait.scale);
     ctx.restore();
     return {frame:Math.floor(((seconds/PERIOD)%1+1)%1*60),pose:p};
   }

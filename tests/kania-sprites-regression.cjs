@@ -22,6 +22,12 @@ try{for(const [width,height]of [[1280,800],[390,844],[320,568],[844,390]]){
  for(let i=0;i<32&&!await p.locator('#game-choices').isVisible();i++)await press();
  check(tag+' credentials lead to the original Kania walking conversation',await p.evaluate(()=>guildGame.getState().action==='guide')&&await p.locator('#game-choices button').count()===4);
  check(tag+' walking shot retains the upper-body framing',await p.locator('#story-action').getAttribute('data-framing')==='upper-body');
+ const resolution=await p.locator('#action-art').evaluate(cv=>({w:cv.width,h:cv.height,css:cv.getBoundingClientRect().width,dpr:devicePixelRatio}));
+ check(tag+' walking portrait is rasterized at full display density '+JSON.stringify(resolution),resolution.w>=1440&&resolution.h>=960&&resolution.w/resolution.h===1.5&&(resolution.w>=resolution.css*Math.min(resolution.dpr,2)||resolution.w===2160));
+ if(width===1280){
+  const alignment=await p.evaluate(async()=>{const image=new Image();image.src=document.querySelector('#guild-assets').dataset.guideKaniaSrc;await image.decode();const portrait=kaniaWalk.prepare(image),cv=document.createElement('canvas');cv.width=1440;cv.height=960;const ctx=cv.getContext('2d'),draw=ctx.drawImage.bind(ctx),frames=[];ctx.scale(2,2);ctx.drawImage=(...a)=>{const m=ctx.getTransform(),x=a[1],y=a[2];frames.push({x:m.a*x+m.c*y+m.e,y:m.b*x+m.d*y+m.f,skew:Math.abs(m.b)+Math.abs(m.c),w:a[3],h:a[4]});return draw(...a)};for(let i=0;i<12;i++)kaniaWalk.draw(ctx,portrait,i*.09);return frames});
+  check('moving walking portrait keeps stable pixel edges without rotating or deforming its face',alignment.length===12&&alignment.every(f=>Math.abs(f.x-Math.round(f.x))<1e-7&&Math.abs(f.y-Math.round(f.y))<1e-7&&f.skew===0&&f.w===alignment[0].w&&f.h===alignment[0].h));
+ }
  await p.screenshot({path:path.join(out,tag+'-guide.png')});
  const atlas=await p.evaluate(async()=>{const image=new Image();image.src=document.querySelector('#guild-assets').dataset.kaniaSrc;await image.decode();const cv=document.createElement('canvas');cv.width=image.naturalWidth/3;cv.height=image.naturalHeight/2;const ctx=cv.getContext('2d'),counts=[];for(let i=0;i<6;i++){ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(image,i%3*cv.width,Math.floor(i/3)*cv.height,cv.width,cv.height,0,0,cv.width,cv.height);const d=ctx.getImageData(0,0,cv.width,cv.height).data;let n=0;for(let k=3;k<d.length;k+=4)if(d[k]>128)n++;counts.push(n)}return counts});
  check(tag+' all six new expression cells contain complete artwork',atlas.length===6&&atlas.every(n=>n>15000));
